@@ -34,7 +34,7 @@
 #pell-lp .spots{font-size:14px;color:var(--muted)}
 #pell-lp /* logos */
 .logos{padding:0 0 32px}
-#pell-lp .logos .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;text-align:center;margin-bottom:12px}
+#pell-lp .logos .label{display:block;padding:0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;text-align:center;margin-bottom:12px}
 #pell-lp .logo-track-wrap{width:100%;overflow:hidden;border-top:1px solid #ECE8F3;border-bottom:1px solid #ECE8F3;padding:18px 0}
 #pell-lp .logo-track{display:flex;align-items:center;width:max-content;animation:marq 40s linear infinite}
 #pell-lp .logo-track-wrap:hover .logo-track,#pell-lp .logo-track.paused{animation-play-state:paused}
