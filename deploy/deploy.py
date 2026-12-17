@@ -12,7 +12,7 @@ SHA = os.environ.get("GITHUB_SHA", "main")
 REPO = os.environ.get("GITHUB_REPOSITORY", "Zunesty/PellSoftware_Pages_Contractors")
 ASSET_BASE = f"https://cdn.jsdelivr.net/gh/{REPO}@{SHA}/assets"
 MARKER = 'id="pell-lp"'
-TEMPLATE = os.environ.get("WP_TEMPLATE", "page-template-blank.php")  # Divi "Blank Page"
+TEMPLATE = os.environ.get("WP_TEMPLATE", "landing-page-template.php")  # Pell theme's Landing Page template
 
 # slug, title, file, parent slug (None = top level)
 PAGES = [
@@ -53,7 +53,10 @@ def main():
             page = found[0]
             if MARKER not in page["content"]["raw"] and page["content"]["raw"].strip():
                 raise SystemExit(f"Refusing to overwrite /{slug}/: it exists and isn't ours. Pick another slug.")
-            page = api("POST", f"pages/{page['id']}", {"content": content})
+            upd = {"content": content}
+            if TEMPLATE and page.get("template") != TEMPLATE:
+                upd["template"] = TEMPLATE
+            page = api("POST", f"pages/{page['id']}", upd)
             action = "updated"
         else:
             body = {"title": title, "slug": slug, "status": "draft", "content": content, "parent": parent_id}
