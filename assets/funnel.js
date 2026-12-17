@@ -96,7 +96,7 @@ var PRIVACY_URL = "";            // TODO: Pell privacy policy URL
           try {
             sessionStorage.setItem("pell_lead", JSON.stringify({ firstname: data.firstname, lastname: data.lastname, email: data.email, qualified: qualified }));
           } catch (err) { /* storage blocked: calendar just won't pre-fill */ }
-          setTimeout(function () { window.location.href = window.location.pathname.replace(/[^\/]*$/, "") + "qualified/" + window.location.search; }, wait);
+          setTimeout(function () { var w = document.getElementById("pell-lp"); var bookingPath = (w && w.getAttribute("data-booking")) || (window.location.pathname.replace(/[^\/]*$/, "") + "qualified/"); window.location.href = bookingPath + window.location.search; }, wait);
         } else { showNotFit(); }
       }
 

@@ -1,0 +1,31 @@
+name: Deploy pages to WordPress
+
+on:
+  push:
+    branches: [main]
+    paths: ["pages/**", "assets/**", "deploy/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: wp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for jsDelivr to see this commit
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${GITHUB_SHA}/assets/funnel.js")
+            [ "$code" = "200" ] && echo "assets ready" && exit 0
+            sleep 6
+          done
+          echo "jsDelivr not ready yet; deploying anyway"
+      - name: Update WordPress pages
+        env:
+          WP_URL: https://www.pellsoftware.com
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python3 deploy/deploy.py
