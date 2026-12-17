@@ -1,3 +1,4 @@
+# Deploys pages/ to WordPress on every push to main.
 name: Deploy pages to WordPress
 
 on:
