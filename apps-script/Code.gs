@@ -13,7 +13,7 @@
  *     Who has access: Anyone > Deploy > authorize > copy the Web app URL.
  *   - That URL goes into LEADS_WEBHOOK_URL in assets/funnel.js.
  */
-var SLACK_WEBHOOK_URL = ""; // https://hooks.slack.com/services/...
+var SLACK_WEBHOOK_URL = ""; // https://hooks.slack.com/services/... (channel: #in-pellsoftware; to move it, add a new webhook for the new channel and swap this URL)
 var SHEET_NAME = "Leads";
 var TIMEZONE = "America/Los_Angeles";
 
