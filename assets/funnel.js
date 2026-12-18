@@ -13,7 +13,6 @@ var BOOKED_CONVERSION_ID = "";   // TODO: LinkedIn "Booked call" conversion ID. 
 var SEND_ALL_TO_CALENDAR = false; // Launch setting (agreed with Martin): everyone can book; only qualified leads
                                  // count as conversions. Set to false later to show non-qualified leads a thank-you instead.
 var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty = no video section.
-var PRIVACY_URL = "https://www.pellsoftware.com/privacy-policy/";
 
 /* ------------------------------------------------------------ */
 (function () {
@@ -35,11 +34,8 @@ var PRIVACY_URL = "https://www.pellsoftware.com/privacy-policy/";
     return m ? decodeURIComponent(m[1]) : null;
   }
 
-  // ---------- shared: privacy link, video ----------
+  // ---------- shared: video ----------
   function initShared() {
-    $all("[data-privacy]").forEach(function (a) {
-      if (PRIVACY_URL) { a.href = PRIVACY_URL; } else { a.removeAttribute("href"); a.title = "Privacy policy link coming soon"; }
-    });
     var v = $("#video");
     if (v) {
       if (VIDEO_URL) {
@@ -117,8 +113,14 @@ var PRIVACY_URL = "https://www.pellsoftware.com/privacy-policy/";
 
   function sendToHubSpot(data) {
     if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_GUID || !window.fetch) return Promise.resolve();
+    // Default HubSpot contact fields only (no custom properties). The qualifying answers go into "message".
+    var labels = { pell_revenue_range: "Annual revenue", pell_team_size: "People on bids/jobs", pell_bid_time: "Time to prepare a bid", pell_tools: "Accounting/bidding/ERP" };
+    var summary = "Contractor landing page (" + (data.pell_qualified === "yes" ? "QUALIFIED" : "not qualified") + ")\n" +
+      Object.keys(labels).map(function (k) { return labels[k] + ": " + data[k]; }).join("\n");
+    var fields = ["firstname", "lastname", "email", "phone"].map(function (k) { return { objectTypeId: "0-1", name: k, value: data[k] }; });
+    fields.push({ objectTypeId: "0-1", name: "message", value: summary });
     var body = {
-      fields: Object.keys(data).map(function (k) { return { objectTypeId: "0-1", name: k, value: data[k] }; }),
+      fields: fields,
       context: { pageUri: window.location.href, pageName: document.title }
     };
     var utk = getCookie("hubspotutk"); if (utk) body.context.hutk = utk;

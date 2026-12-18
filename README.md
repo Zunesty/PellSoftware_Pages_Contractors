@@ -16,7 +16,9 @@ Push to `main` → GitHub Action (`.github/workflows/deploy.yml`) runs `deploy/d
 - `WP_APP_PASSWORD`: WordPress Application Password (Users → Profile → Application Passwords)
 
 ## Settings (`assets/funnel.js`, top block)
-`HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`, `QUALIFIED_CONVERSION_ID`, `PRIVACY_URL`, `CALENDAR_LINK` (set), `SEND_ALL_TO_CALENDAR` (true at launch).
+`HUBSPOT_PORTAL_ID` (48532824, set), `HUBSPOT_FORM_GUID`, `QUALIFIED_CONVERSION_ID`, `CALENDAR_LINK` (set), `SEND_ALL_TO_CALENDAR` (false: non-qualified go to /thanks/).
+
+HubSpot: one form with default fields only (First name, Last name, Email, Phone number, Message). The qualifying answers and qualified yes/no are written into Message.
 
 ## Qualifying rules
 Qualified = revenue $5M+ AND more than one person on bids/jobs. Everyone can book at launch; only qualified leads fire the LinkedIn "Qualified lead" conversion.
