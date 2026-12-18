@@ -139,7 +139,7 @@ var PRIVACY_URL = "";            // TODO: Pell privacy policy URL
       // Google appointment schedule: plain iframe (no pre-fill, no booking event)
       var g = CALENDAR_LINK + (CALENDAR_LINK.indexOf("?") > -1 ? "&" : "?") + "gv=true";
       var f = document.createElement("iframe");
-      f.src = g; f.title = "Book your call"; f.style.cssText = "width:100%;height:760px;border:0";
+      f.src = g; f.title = "Book your call";
       box.innerHTML = ""; box.appendChild(f);
       return;
     }
