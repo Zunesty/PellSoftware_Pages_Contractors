@@ -16,12 +16,15 @@ Push to `main` → GitHub Action (`.github/workflows/deploy.yml`) runs `deploy/d
 - `WP_APP_PASSWORD`: WordPress Application Password (Users → Profile → Application Passwords)
 
 ## Settings (`assets/funnel.js`, top block)
-`HUBSPOT_PORTAL_ID` (48532824, set), `HUBSPOT_FORM_GUID`, `QUALIFIED_CONVERSION_ID`, `CALENDAR_LINK` (set), `SEND_ALL_TO_CALENDAR` (false: non-qualified go to /thanks/).
-
-HubSpot: one form with default fields only (First name, Last name, Email, Phone number, Message). The qualifying answers and qualified yes/no are written into Message.
+`LEADS_WEBHOOK_URL`, `QUALIFIED_CONVERSION_ID`, `CALENDAR_LINK` (set), `SEND_ALL_TO_CALENDAR` (false: non-qualified go to /thanks/).
 
 ## Qualifying rules
 Qualified = revenue $5M+ AND more than one person on bids/jobs. Everyone can book at launch; only qualified leads fire the LinkedIn "Qualified lead" conversion.
 
 ## Moving to a subdomain later
 Point `WP_URL` in the workflow at the new WordPress install (e.g. go.pellsoftware.com) and update the booking path in `pages/*.html` (`data-booking`).
+
+
+## Leads: Google Sheet + Slack
+
+Each submission is posted to a Google Apps Script web app (`apps-script/Code.gs`) that lives in the sheet "Pell Software: Contractor Leads (LinkedIn)". It appends a row to the Leads tab and posts the lead to Slack via an incoming webhook. Setup steps are at the top of Code.gs. Its web app URL goes in `LEADS_WEBHOOK_URL` in `assets/funnel.js`. Editing Code.gs here does not change the live script: paste it into the sheet's Apps Script and deploy a new version.

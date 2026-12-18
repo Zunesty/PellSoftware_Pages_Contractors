@@ -1,17 +1,16 @@
 /* ============================================================
    SETTINGS: fill these in, then push. The page works while they're empty
-   (HubSpot send is skipped, calendar shows a placeholder box, video hidden).
+   (lead send is skipped, calendar shows a placeholder box, video hidden).
    ============================================================ */
-var HUBSPOT_PORTAL_ID = "48532824"; // Pell HubSpot portal (from the tracking code on pellsoftware.com)
-var HUBSPOT_FORM_GUID = "";      // TODO: GUID of a HubSpot form containing every field below (hidden fields are fine)
+var LEADS_WEBHOOK_URL = "";      // TODO: Google Apps Script web app URL (apps-script/Code.gs). Writes each lead to the
+                                 // "Pell Software: Contractor Leads (LinkedIn)" sheet and posts it to Slack.
 var CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1y_eH8tFIClOBfEg-CwqiYR_YeO9JKOQE28kTWfm2Gq3lMBQXko3HBYPPsQIXypKQjpJxT8Cs3"; // Pell Software strategy call (from Martin, Dec 16)          // TODO: booking link for "Pell Software strategy call". Either a Google Calendar
                                  // appointment schedule link (calendar.google.com/calendar/appointments/...) or a
                                  // HubSpot meetings link (meetings.hubspot.com/...). HubSpot pre-fills name/email and
                                  // reports bookings; Google does neither.
 var QUALIFIED_CONVERSION_ID = ""; // TODO: LinkedIn "Qualified lead" conversion ID. Fires only for qualified answers.
 var BOOKED_CONVERSION_ID = "";   // TODO: LinkedIn "Booked call" conversion ID. Fires once, qualified leads only (HubSpot calendar only).
-var SEND_ALL_TO_CALENDAR = false; // Launch setting (agreed with Martin): everyone can book; only qualified leads
-                                 // count as conversions. Set to false later to show non-qualified leads a thank-you instead.
+var SEND_ALL_TO_CALENDAR = false; // false: non-qualified leads go to /thanks/ (no calendar). true: everyone can book.
 var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty = no video section.
 
 /* ------------------------------------------------------------ */
@@ -99,8 +98,8 @@ var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty
         }
       }
 
-      sendToHubSpot(data).then(finish, finish);
-      setTimeout(finish, 1500); // redirect after HubSpot answers or 1.5s, whichever first
+      sendLead(data).then(finish, finish);
+      setTimeout(finish, 1500); // redirect after the send answers or 1.5s, whichever first
     });
   }
 
@@ -111,21 +110,17 @@ var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty
     var intro = $("#apply .intro"); if (intro) intro.style.display = "none";
   }
 
-  function sendToHubSpot(data) {
-    if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_GUID || !window.fetch) return Promise.resolve();
-    // Default HubSpot contact fields only (no custom properties). The qualifying answers go into "message".
-    var labels = { pell_revenue_range: "Annual revenue", pell_team_size: "People on bids/jobs", pell_bid_time: "Time to prepare a bid", pell_tools: "Accounting/bidding/ERP" };
-    var summary = "Contractor landing page (" + (data.pell_qualified === "yes" ? "QUALIFIED" : "not qualified") + ")\n" +
-      Object.keys(labels).map(function (k) { return labels[k] + ": " + data[k]; }).join("\n");
-    var fields = ["firstname", "lastname", "email", "phone"].map(function (k) { return { objectTypeId: "0-1", name: k, value: data[k] }; });
-    fields.push({ objectTypeId: "0-1", name: "message", value: summary });
-    var body = {
-      fields: fields,
-      context: { pageUri: window.location.href, pageName: document.title }
-    };
-    var utk = getCookie("hubspotutk"); if (utk) body.context.hutk = utk;
-    return fetch("https://api.hsforms.com/submissions/v3/integration/submit/" + HUBSPOT_PORTAL_ID + "/" + HUBSPOT_FORM_GUID, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true
+  function sendLead(data) {
+    if (!LEADS_WEBHOOK_URL || !window.fetch) return Promise.resolve();
+    var q = new URLSearchParams(window.location.search);
+    var body = {};
+    Object.keys(data).forEach(function (k) { body[k] = data[k]; });
+    body.page = window.location.origin + window.location.pathname;
+    ["utm_source", "utm_campaign", "utm_content", "li_fat_id"].forEach(function (k) { body[k] = q.get(k) || ""; });
+    // text/plain + no-cors = a "simple" request Apps Script accepts with no CORS preflight; keepalive survives the redirect.
+    return fetch(LEADS_WEBHOOK_URL, {
+      method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body), keepalive: true
     }).catch(function () {});
   }
 
