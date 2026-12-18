@@ -8,7 +8,7 @@ var CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules
                                  // appointment schedule link (calendar.google.com/calendar/appointments/...) or a
                                  // HubSpot meetings link (meetings.hubspot.com/...). HubSpot pre-fills name/email and
                                  // reports bookings; Google does neither.
-var QUALIFIED_CONVERSION_ID = ""; // TODO: LinkedIn "Qualified lead" conversion ID. Fires only for qualified answers.
+var QUALIFIED_CONVERSION_ID = "31360204"; // LinkedIn "Contractors | US | Qualified" (event-specific), Pell ad account 561829499. Fires only for qualified answers.
 var BOOKED_CONVERSION_ID = "";   // TODO: LinkedIn "Booked call" conversion ID. Fires once, qualified leads only (HubSpot calendar only).
 var SEND_ALL_TO_CALENDAR = false; // false: non-qualified leads go to /thanks/ (no calendar). true: everyone can book.
 var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty = no video section.
