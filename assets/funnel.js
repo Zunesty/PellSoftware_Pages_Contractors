@@ -2,7 +2,7 @@
    SETTINGS: fill these in, then push. The page works while they're empty
    (lead send is skipped, calendar shows a placeholder box, video hidden).
    ============================================================ */
-var LEADS_WEBHOOK_URL = "";      // TODO: Google Apps Script web app URL (apps-script/Code.gs). Writes each lead to the
+var LEADS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwB73grur5xAN2gWn9f_rfxmhiPtN8_i_cP6utGuZ6PRHU6lzXZzpudBAM74426UjBrsA/exec"; // Google Apps Script web app (apps-script/Code.gs). Writes each lead to the
                                  // "Pell Software: Contractor Leads (LinkedIn)" sheet and posts it to Slack.
 var CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1y_eH8tFIClOBfEg-CwqiYR_YeO9JKOQE28kTWfm2Gq3lMBQXko3HBYPPsQIXypKQjpJxT8Cs3"; // Pell Software strategy call (from Martin, Dec 16)          // TODO: booking link for "Pell Software strategy call". Either a Google Calendar
                                  // appointment schedule link (calendar.google.com/calendar/appointments/...) or a
