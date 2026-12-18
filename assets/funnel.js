@@ -2,7 +2,7 @@
    SETTINGS: fill these in, then push. The page works while they're empty
    (HubSpot send is skipped, calendar shows a placeholder box, video hidden).
    ============================================================ */
-var HUBSPOT_PORTAL_ID = "";      // TODO: HubSpot portal (hub) ID, e.g. "12345678"
+var HUBSPOT_PORTAL_ID = "48532824"; // Pell HubSpot portal (from the tracking code on pellsoftware.com)
 var HUBSPOT_FORM_GUID = "";      // TODO: GUID of a HubSpot form containing every field below (hidden fields are fine)
 var CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1y_eH8tFIClOBfEg-CwqiYR_YeO9JKOQE28kTWfm2Gq3lMBQXko3HBYPPsQIXypKQjpJxT8Cs3"; // Pell Software strategy call (from Martin, Dec 16)          // TODO: booking link for "Pell Software strategy call". Either a Google Calendar
                                  // appointment schedule link (calendar.google.com/calendar/appointments/...) or a
@@ -13,7 +13,7 @@ var BOOKED_CONVERSION_ID = "";   // TODO: LinkedIn "Booked call" conversion ID. 
 var SEND_ALL_TO_CALENDAR = false; // Launch setting (agreed with Martin): everyone can book; only qualified leads
                                  // count as conversions. Set to false later to show non-qualified leads a thank-you instead.
 var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty = no video section.
-var PRIVACY_URL = "";            // TODO: Pell privacy policy URL
+var PRIVACY_URL = "https://www.pellsoftware.com/privacy-policy/";
 
 /* ------------------------------------------------------------ */
 (function () {
