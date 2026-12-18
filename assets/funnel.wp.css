@@ -91,6 +91,8 @@
 #pell-lp .subline{font-size:15px;line-height:1.5;color:var(--muted);max-width:620px;margin:0}
 #pell-lp .cal{width:100%;max-width:880px;min-height:640px;background:#fff;border:1px solid #E5E0EE;border-radius:16px;overflow:hidden}
 #pell-lp .cal-placeholder{min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:15px;background:repeating-linear-gradient(45deg,#fff,#fff 12px,var(--tint) 12px,var(--tint) 24px)}
+#pell-lp /* thanks page */
+.thanks-page{padding-top:72px;padding-bottom:96px;min-height:60vh}
 #pell-lp /* booking page */
 .book h1{max-width:820px}
 #pell-lp .promise{color:var(--p);font-weight:600}

@@ -10,7 +10,7 @@ var CALENDAR_LINK = "https://calendar.google.com/calendar/appointments/schedules
                                  // reports bookings; Google does neither.
 var QUALIFIED_CONVERSION_ID = ""; // TODO: LinkedIn "Qualified lead" conversion ID. Fires only for qualified answers.
 var BOOKED_CONVERSION_ID = "";   // TODO: LinkedIn "Booked call" conversion ID. Fires once, qualified leads only (HubSpot calendar only).
-var SEND_ALL_TO_CALENDAR = true; // Launch setting (agreed with Martin): everyone can book; only qualified leads
+var SEND_ALL_TO_CALENDAR = false; // Launch setting (agreed with Martin): everyone can book; only qualified leads
                                  // count as conversions. Set to false later to show non-qualified leads a thank-you instead.
 var VIDEO_URL = "";              // TODO (optional): embeddable video URL. Empty = no video section.
 var PRIVACY_URL = "";            // TODO: Pell privacy policy URL
@@ -97,7 +97,10 @@ var PRIVACY_URL = "";            // TODO: Pell privacy policy URL
             sessionStorage.setItem("pell_lead", JSON.stringify({ firstname: data.firstname, lastname: data.lastname, email: data.email, qualified: qualified }));
           } catch (err) { /* storage blocked: calendar just won't pre-fill */ }
           setTimeout(function () { var w = document.getElementById("pell-lp"); var bookingPath = (w && w.getAttribute("data-booking")) || (window.location.pathname.replace(/[^\/]*$/, "") + "qualified/"); window.location.href = bookingPath + window.location.search; }, wait);
-        } else { showNotFit(); }
+        } else {
+          var tw = document.getElementById("pell-lp"); var thanks = tw && tw.getAttribute("data-thanks");
+          if (thanks) { window.location.href = thanks + window.location.search; } else { showNotFit(); }
+        }
       }
 
       sendToHubSpot(data).then(finish, finish);

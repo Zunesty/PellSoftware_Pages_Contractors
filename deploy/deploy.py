@@ -18,6 +18,7 @@ TEMPLATE = os.environ.get("WP_TEMPLATE", "landing-page-template.php")  # Pell th
 PAGES = [
     ("contractor-software", "Contractor Software (ads landing page)", "pages/landing.html", None),
     ("book", "Contractor Software: Book a Call", "pages/booking.html", "contractor-software"),
+    ("thanks", "Contractor Software: Thanks", "pages/thanks.html", "contractor-software"),
 ]
 
 AUTH = "Basic " + base64.b64encode(f"{USER}:{PW}".encode()).decode()
