@@ -98,8 +98,8 @@
 #pell-lp .promise{color:var(--p);font-weight:600}
 #pell-lp .path{list-style:none;margin:4px 0 0;padding:0;display:flex;align-items:stretch;width:100%;max-width:760px}
 #pell-lp .path li{flex:1 1 0;min-width:0;position:relative;display:flex;align-items:center;gap:8px;background:var(--tint);padding:10px 12px 10px 22px;font-size:13px;font-weight:600;color:var(--text);line-height:1.25;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
-#pell-lp .path li:first-child{padding-left:14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:10px 0 0 10px}
-#pell-lp .path li:last-child{background:var(--p);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%);border-radius:0 10px 10px 0}
+#pell-lp .path li:first-child{padding-left:14px;background:var(--p);color:#fff;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:10px 0 0 10px}
+#pell-lp .path li:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%);border-radius:0 10px 10px 0}
 #pell-lp .path li+li{margin-left:-6px}
 #pell-lp .path .pn{flex-shrink:0;width:22px;height:22px;border-radius:999px;background:#fff;color:var(--p);font:700 12px 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;justify-content:center}
 #pell-lp .nopitch{margin:0;font-size:15px;color:var(--muted)}
